@@ -3,834 +3,821 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Lefa4me Trading Enterprises</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Lefa 4ME · About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"DM Serif Display"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* CSS Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        /* Variables */
-        :root {
-            --primary-blue: #1e3a8a;
-            --secondary-blue: #2563eb;
-            --light-blue: #dbeafe;
-            --white: #ffffff;
-            --gray-light: #f97316;
-            --gray: #6b7280;
-            --gray-dark: #374151;
-            --accent: #f59e0b;
-        }
-
-        /* Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--gray-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #020d1a 0%, #0a1f38 30%, #0f2d52 60%, #153d6e 100%);
+            min-height: 100vh;
+            color: #e0f0ff;
             overflow-x: hidden;
+            transition: background 0.5s ease, color 0.4s ease;
+        }
+
+        /* ================================================
+           LIGHT THEME — white / blue / navy palette
+        ================================================ */
+        body.light-theme {
+            background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 30%, #eff6ff 60%, #e0f2fe 100%) !important;
+            color: #0a1f38 !important;
+        }
+        body.light-theme .bg-orb { opacity: 0.4; }
+
+        /* Glass panels */
+        body.light-theme .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(219,234,254,0.55) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+            border-top-color: rgba(255,255,255,0.92);
+            border-left-color: rgba(255,255,255,0.8);
+        }
+        body.light-theme .glass-bright {
+            background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(219,234,254,0.72) 100%);
+            border: 1px solid rgba(59,130,246,0.22);
+            border-top-color: rgba(255,255,255,0.97);
+        }
+        body.light-theme .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(219,234,254,0.48) 100%);
+            border: 1px solid rgba(59,130,246,0.15);
+            border-top-color: rgba(255,255,255,0.92);
+            border-left-color: rgba(255,255,255,0.78);
+            box-shadow: 0 4px 20px rgba(30,64,175,0.07);
+        }
+        body.light-theme .glass-card:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(191,219,254,0.58) 100%);
+            border-color: rgba(59,130,246,0.32);
+            box-shadow: 0 20px 48px rgba(30,64,175,0.14), 0 0 24px rgba(59,130,246,0.1);
+        }
+
+        /* Navbar */
+        body.light-theme .navbar {
+            background: linear-gradient(135deg, rgba(255,255,255,0.84) 0%, rgba(219,234,254,0.76) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+            box-shadow: 0 8px 32px rgba(30,64,175,0.09), 0 1px 0 rgba(255,255,255,0.92) inset;
+        }
+        body.light-theme nav a.text-blue-100\/75 { color: #1d4ed8 !important; }
+        body.light-theme nav a.text-white.text-sm { color: #0a1f38 !important; }
+        body.light-theme nav a.text-blue-100\/75:hover { color: #0f2d52 !important; }
+
+        /* Mobile menu */
+        body.light-theme #mobileMenu {
+            background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(219,234,254,0.9) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+        }
+        body.light-theme #mobileMenu a { color: #1d4ed8 !important; }
+        body.light-theme #mobileMenu a.text-white { color: #0a1f38 !important; }
+
+        /* Titles */
+        body.light-theme .section-title {
+            background: linear-gradient(135deg, #0a1f38 0%, #1d4ed8 65%, #3b82f6 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        body.light-theme .hero-title {
+            background: linear-gradient(135deg, #0a1f38 0%, #1d4ed8 55%, #2563eb 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        /* Text colours */
+        body.light-theme .text-blue-100\/70,
+        body.light-theme .text-blue-100\/68,
+        body.light-theme .text-blue-100\/80,
+        body.light-theme .text-blue-100\/65,
+        body.light-theme .text-blue-100 { color: #1e3a5f !important; }
+        body.light-theme .text-blue-200\/65 { color: #2d5a8e !important; }
+        body.light-theme .text-blue-200\/55 { color: #2d5a8e !important; }
+        body.light-theme .text-blue-200\/50 { color: #3a6fa8 !important; }
+        body.light-theme .text-blue-200\/45 { color: #4a7ab5 !important; }
+        body.light-theme .text-blue-200\/35 { color: #5588bb !important; }
+        body.light-theme .text-blue-200\/30 { color: #6699cc !important; }
+        body.light-theme .text-white { color: #0a1f38 !important; }
+        body.light-theme strong.text-blue-200,
+        body.light-theme p strong { color: #1d4ed8 !important; }
+        body.light-theme .text-blue-300 { color: #1d4ed8 !important; }
+        body.light-theme .text-blue-400 { color: #2563eb !important; }
+        body.light-theme .text-xs.text-blue-300 { color: #1d4ed8 !important; }
+        body.light-theme .text-blue-300\/70 { color: #2563eb !important; }
+
+        /* Shimmer chips */
+        body.light-theme .shimmer-chip {
+            background: linear-gradient(90deg, rgba(219,234,254,0.72) 25%, rgba(191,219,254,0.9) 50%, rgba(219,234,254,0.72) 75%);
+            border: 1px solid rgba(59,130,246,0.22);
+            color: #1d4ed8;
+        }
+
+        /* Buttons */
+        body.light-theme .btn-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(219,234,254,0.7) 100%);
+            border: 1px solid rgba(59,130,246,0.28);
+            color: #0f2d52;
+            box-shadow: 0 4px 16px rgba(30,64,175,0.1), inset 0 1px 0 rgba(255,255,255,0.82);
+        }
+        body.light-theme .btn-glass:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(191,219,254,0.8) 100%);
+            color: #0f2d52;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        /* Service items */
+        body.light-theme .service-item {
+            background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(219,234,254,0.5) 100%);
+            border: 1px solid rgba(59,130,246,0.15);
+            border-top-color: rgba(255,255,255,0.88);
         }
-
-        button {
-            cursor: pointer;
-            border: none;
-            outline: none;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        /* Navigation */
-        nav {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--primary-blue);
-        }
-
-        .logo span {
-            color: var(--secondary-blue);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--gray-dark);
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary-blue);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--gray-dark);
-            background: none;
-        }
-
-        .mobile-menu {
-            display: none;
-            background-color: var(--white);
-            border-top: 1px solid var(--gray-light);
-            padding: 1rem;
-        }
-
-        .mobile-menu.active {
-            display: block;
-        }
-
-        .mobile-menu a {
-            display: block;
-            padding: 0.5rem 0;
-            color: var(--gray-dark);
-            transition: color 0.3s;
-        }
-
-        .mobile-menu a:hover {
-            color: var(--secondary-blue);
-        }
-
-        /* Page Header */
-        .page-header {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-            color: var(--white);
-            padding: 120px 0 60px;
-            text-align: center;
-        }
-
-        .page-header h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .breadcrumb {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .breadcrumb a {
-            color: var(--light-blue);
-            transition: color 0.3s;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--white);
-        }
-
-        .breadcrumb span {
-            color: var(--light-blue);
-        }
-
-        /* Welcome Section */
-        .welcome {
-            background-color: var(--white);
-        }
-
-        .welcome-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .welcome-content h2 {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .welcome-content p {
-            font-size: 1.125rem;
-            color: var(--gray-dark);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .ceo-signature {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 2px solid var(--light-blue);
-        }
-
-        .ceo-name {
-            font-weight: bold;
-            color: var(--primary-blue);
-            margin-bottom: 0.25rem;
-        }
-
-        .ceo-title {
-            color: var(--gray);
-            font-style: italic;
-        }
-
-        .welcome-image {
-            height: 400px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .welcome-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* About Company Section */
-        .about-company {
-            background-color: var(--gray-light);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-content h2 {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .about-content p {
-            font-size: 1.125rem;
-            color: var(--gray-dark);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .about-image {
-            height: 400px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Vision Mission Section */
-        .vision-mission {
-            background-color: var(--white);
-        }
-
-        .vm-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .vision, .mission {
-            padding: 2.5rem;
-            border-radius: 8px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .vision {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-            color: var(--white);
-        }
-
-        .mission {
-            background-color: var(--light-blue);
-            color: var(--primary-blue);
-        }
-
-        .vision h3, .mission h3 {
-            font-size: 1.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .vision p, .mission p {
-            font-size: 1.125rem;
-            line-height: 1.7;
-        }
-
-        .vision-icon, .mission-icon {
-            position: absolute;
-            bottom: -20px;
-            right: -20px;
-            font-size: 8rem;
-            opacity: 0.1;
-        }
-
-        /* Values Section */
-        .values {
-            background-color: var(--gray-light);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
+        body.light-theme .service-item:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(191,219,254,0.65) 100%);
+            border-color: rgba(59,130,246,0.28);
         }
 
-        .section-header p {
-            font-size: 1.125rem;
-            color: var(--gray-dark);
-            max-width: 600px;
-            margin: 0 auto;
+        /* Contact hover items */
+        body.light-theme .contact-item-hover:hover {
+            background: rgba(219,234,254,0.65);
         }
 
-        .values-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+        /* Dividers */
+        body.light-theme .divider-glow {
+            background: linear-gradient(90deg, transparent, rgba(37,99,235,0.35), rgba(96,165,250,0.55), rgba(37,99,235,0.35), transparent);
         }
 
-        .value-card {
-            background-color: var(--white);
-            padding: 2.5rem;
-            border-radius: 8px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .value-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .value-icon {
-            font-size: 3rem;
-            color: var(--secondary-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .value-card h4 {
-            font-size: 1.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
-        }
-
-        .value-card p {
-            color: var(--gray);
-            line-height: 1.6;
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            background-color: var(--white);
-        }
-
-        .testimonial-card {
-            background-color: var(--light-blue);
-            padding: 2.5rem;
-            border-radius: 8px;
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .testimonial-text {
-            font-size: 1.25rem;
-            font-style: italic;
-            color: var(--primary-blue);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-
-        .testimonial-author {
-            font-weight: bold;
-            color: var(--primary-blue);
-        }
-
-        .quote-icon {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 2rem;
-            color: var(--secondary-blue);
-            opacity: 0.3;
-        }
-
-        /* Contact CTA Section */
-        .contact-cta {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-            color: var(--white);
-            text-align: center;
-            padding: 60px 0;
-        }
-
-        .contact-cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-cta p {
-            font-size: 1.25rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background-color: var(--white);
-            color: var(--primary-blue);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--light-blue);
-            transform: scale(1.05);
-        }
+        /* Contact links */
+        body.light-theme a.text-white { color: #0f2d52 !important; }
+        body.light-theme a.text-white:hover { color: #1d4ed8 !important; }
 
         /* Footer */
-        footer {
-            background-color: #0f172a;
-            color: var(--white);
-            padding: 3rem 0;
+        body.light-theme footer .glass {
+            background: linear-gradient(135deg, rgba(219,234,254,0.65) 0%, rgba(191,219,254,0.5) 100%) !important;
         }
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+        /* Hover states */
+        body.light-theme .hover\:bg-white\/15:hover { background: rgba(219,234,254,0.65) !important; }
+        body.light-theme .hover\:bg-white\/10:hover { background: rgba(219,234,254,0.55) !important; }
+
+        /* Deco rings */
+        body.light-theme .deco-ring {
+            border-color: rgba(59,130,246,0.1) !important;
         }
 
-        .footer-logo {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
+        /* ================================================
+           EXISTING DARK THEME BASE STYLES (unchanged)
+        ================================================ */
+        .bg-orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0; transition: opacity 0.5s ease;
         }
+        @keyframes orbDrift {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(30px,-20px) scale(1.05); }
+            66% { transform: translate(-20px,15px) scale(0.97); }
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        @keyframes glowPulse { 0%,100%{box-shadow:0 0 20px rgba(59,130,246,0.3)} 50%{box-shadow:0 0 50px rgba(59,130,246,0.65),0 0 80px rgba(59,130,246,0.25)} }
+        @keyframes fadeUp { 0%{opacity:0;transform:translateY(28px)} 100%{opacity:1;transform:translateY(0)} }
 
-        .footer-logo span {
-            color: var(--secondary-blue);
+        .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-top-color: rgba(255,255,255,0.3);
+            border-left-color: rgba(255,255,255,0.22);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
+        .glass-bright {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.07) 100%);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-top-color: rgba(255,255,255,0.45);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.13) 0%, rgba(120,160,220,0.05) 100%);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-top-color: rgba(255,255,255,0.28);
+            border-left-color: rgba(255,255,255,0.2);
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            position: relative; overflow: hidden;
+        }
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        }
+        .glass-card:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.2) 0%, rgba(120,160,220,0.1) 100%);
+            border-color: rgba(255,255,255,0.28);
+            border-top-color: rgba(255,255,255,0.5);
+            transform: translateY(-6px) scale(1.005);
+            box-shadow: 0 28px 55px -12px rgba(0,0,0,0.5), 0 0 35px -10px rgba(59,130,246,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .glass-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .glass-card:hover::after { opacity: 1; }
 
-        .footer-tagline {
-            color: rgba(219, 234, 254, 0.8);
-            margin-bottom: 1rem;
+        .btn-glow {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6, #60a5fa);
+            box-shadow: 0 4px 20px rgba(59,130,246,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; transition: all 0.25s ease;
+            position: relative; overflow: hidden;
         }
+        .btn-glow::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-glow:hover::before { left: 100%; }
+        .btn-glow:hover {
+            background: linear-gradient(135deg, #2563eb, #60a5fa, #93c5fd);
+            box-shadow: 0 8px 32px rgba(59,130,246,0.7), 0 0 40px rgba(59,130,246,0.3);
+            transform: translateY(-3px) scale(1.04);
+        }
+        .btn-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.07) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-top-color: rgba(255,255,255,0.5);
+            color: #fff; transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.25);
+            position: relative; overflow: hidden;
+        }
+        .btn-glass:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.15) 100%);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.3), 0 0 18px rgba(59,130,246,0.35);
+        }
+        .navbar {
+            background: linear-gradient(135deg, rgba(2,13,26,0.75) 0%, rgba(15,45,82,0.6) 100%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-top-color: rgba(255,255,255,0.22);
+            box-shadow: 0 8px 40px -10px rgba(0,0,0,0.6);
+            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        .section-title {
+            background: linear-gradient(135deg, #ffffff 0%, #bfdbfe 50%, #93c5fd 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            transition: background 0.5s ease;
+        }
+        .hero-title {
+            background: linear-gradient(135deg, #ffffff 0%, #b3d4ff 40%, #60a5fa 70%, #93c5fd 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            transition: background 0.5s ease;
+        }
+        .shimmer-chip {
+            background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.08) 75%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .divider-glow {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.6), rgba(147,197,253,0.8), rgba(59,130,246,0.6), transparent);
+            transition: background 0.5s ease;
+        }
+        .reveal { opacity: 0; transform: translateY(28px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
 
-        .footer-heading {
-            font-size: 1.25rem;
-            color: var(--white);
-            margin-bottom: 1rem;
+        .value-card-inner::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s;
         }
+        .value-card-inner:hover::before { opacity: 1; }
 
-        .footer-links {
-            list-style: none;
+        .service-item {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top-color: rgba(255,255,255,0.2);
+            transition: all 0.25s ease;
         }
-
-        .footer-links li {
-            margin-bottom: 0.5rem;
+        .service-item:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.07) 100%);
+            border-color: rgba(255,255,255,0.25);
+            transform: translateX(6px);
         }
-
-        .footer-links a {
-            color: rgba(219, 234, 254, 0.7);
-            transition: color 0.3s;
+        .contact-item-hover { transition: all 0.25s ease; }
+        .contact-item-hover:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.02);
         }
-
-        .footer-links a:hover {
-            color: var(--white);
+        #mobileMenu {
+            display: none;
+            background: linear-gradient(135deg, rgba(2,13,26,0.92) 0%, rgba(15,45,82,0.88) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: background 0.5s ease;
         }
-
-        .contact-info {
-            color: rgba(219, 234, 254, 0.8);
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-icon {
-            color: var(--secondary-blue);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(219, 234, 254, 0.6);
-            font-size: 0.875rem;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 1024px) {
-            .values-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+        #mobileMenu.active { display: block; }
 
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .welcome-grid,
-            .about-grid,
-            .vm-grid,
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .page-header h1 {
-                font-size: 2.5rem;
-            }
-
-            .values-grid {
-                grid-template-columns: 1fr;
-            }
+            .two-col { grid-template-columns: 1fr !important; }
+            .vis-mis-grid { grid-template-columns: 1fr !important; }
+            .services-2col { grid-template-columns: 1fr !important; }
+        }
+        .deco-ring {
+            position: absolute; border-radius: 50%;
+            border: 1px solid rgba(96,165,250,0.08);
+            pointer-events: none;
+            transition: border-color 0.5s ease;
         }
 
-        /* Animation */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* ================================================
+           THEME TOGGLE BUTTON
+        ================================================ */
+        #themeToggle {
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(59,130,246,0.22) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.28);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 20px rgba(59,130,246,0.18);
+            position: relative;
         }
-
-        .animate-fade-in {
-            animation: fadeIn 1s ease-out;
+        #themeToggle:hover {
+            transform: scale(1.13) rotate(18deg);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(59,130,246,0.4);
         }
+        body.light-theme #themeToggle {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(191,219,254,0.72) 100%);
+            border: 1px solid rgba(59,130,246,0.32);
+            box-shadow: 0 8px 32px rgba(30,64,175,0.14), 0 0 20px rgba(59,130,246,0.08);
+        }
+        body.light-theme #themeToggle:hover {
+            box-shadow: 0 12px 40px rgba(30,64,175,0.24), 0 0 30px rgba(59,130,246,0.18);
+        }
+        #themeToggle .fa-sun  { color: #fbbf24; }
+        #themeToggle .fa-moon { color: #93c5fd; }
+        body.light-theme #themeToggle .fa-sun { color: #d97706; }
+        #themeToggle::after {
+            content: attr(data-tooltip);
+            position: absolute; right: calc(100% + 12px); top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10,31,56,0.92); color: #e0f0ff;
+            padding: 5px 11px; border-radius: 8px;
+            font-size: 12px; white-space: nowrap;
+            opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border: 1px solid rgba(255,255,255,0.14);
+        }
+        body.light-theme #themeToggle::after {
+            background: rgba(255,255,255,0.92); color: #0a1f38;
+            border-color: rgba(59,130,246,0.18);
+        }
+        #themeToggle:hover::after { opacity: 1; }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container nav-container">
-            <a href="index.html" class="logo">Lefa<span>4</span>me</a>
-            
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="about.html" class="active">About</a>
-                <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+
+<!-- THEME TOGGLE BUTTON -->
+<div class="fixed bottom-6 right-6 z-[9999]">
+    <button id="themeToggle"
+            data-tooltip="Switch to light mode"
+            class="w-14 h-14 rounded-full flex items-center justify-center text-xl shadow-2xl text-white">
+        <i class="fas fa-sun"  id="themeIconSun"  style="display:none;"></i>
+        <i class="fas fa-moon" id="themeIconMoon"></i>
+    </button>
+</div>
+
+<!-- Background orbs -->
+<div class="bg-orb" style="width:500px;height:500px;top:5%;left:-5%;background:radial-gradient(circle,rgba(29,78,216,0.13),transparent 70%);animation:orbDrift 14s ease-in-out infinite;"></div>
+<div class="bg-orb" style="width:400px;height:400px;bottom:15%;right:5%;background:radial-gradient(circle,rgba(59,130,246,0.1),transparent 70%);animation:orbDrift 18s ease-in-out infinite reverse 3s;"></div>
+<div class="bg-orb" style="width:300px;height:300px;top:55%;left:40%;background:radial-gradient(circle,rgba(96,165,250,0.07),transparent 70%);animation:orbDrift 11s ease-in-out infinite 5s;"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl rounded-full z-[999]">
+    <div class="flex items-center justify-between px-6 py-3">
+        <div class="font-serif text-2xl font-bold" style="background:linear-gradient(135deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent;">
+            LEFA <span style="background:linear-gradient(135deg,#60a5fa,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;">4ME</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="text-blue-100/75 hover:text-white text-sm font-medium transition-all duration-200 relative group">home<span class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300"></span></a>
+            <a href="about.html" class="text-white text-sm font-semibold relative group">about<span class="absolute -bottom-1 left-0 w-full h-px bg-gradient-to-r from-blue-400 to-sky-300"></span></a>
+            <a href="services.html" class="text-blue-100/75 hover:text-white text-sm font-medium transition-all duration-200 relative group">services<span class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300"></span></a>
+            <a href="contact.html" class="btn-glow px-5 py-2 rounded-full text-sm font-semibold">Contact</a>
+        </div>
+        <button class="md:hidden text-white text-xl" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+    <div id="mobileMenu" class="rounded-2xl mt-2 mx-2">
+        <div class="flex flex-col p-4 gap-3">
+            <a href="index.html"    class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">home</a>
+            <a href="about.html"   class="text-white py-2 px-4 rounded-xl bg-white/10 font-semibold">about</a>
+            <a href="services.html" class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">services</a>
+            <a href="contact.html"  class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="relative pt-36 pb-16 px-6 overflow-hidden">
+    <div class="deco-ring" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="deco-ring" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(96,165,250,0.05);"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 shimmer-chip px-5 py-2 rounded-full text-sm text-blue-200 font-medium mb-6 backdrop-blur-sm">
+            <i class="fas fa-broom text-blue-400"></i>
+            Est. 2014 · 100% Black-Owned · Kuruman, Northern Cape
+        </div>
+        <h1 class="hero-title font-serif text-5xl md:text-7xl leading-tight mb-4">
+            About <em>Lefa 4ME</em>
+        </h1>
+        <p class="text-blue-200/65 text-lg max-w-2xl mx-auto leading-relaxed">
+            A proudly South African company built on integrity, quality, and a deep commitment to clean, safe, and well-maintained environments.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 max-w-2xl mx-auto">
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-2xl font-bold section-title font-serif">2014</div>
+                <div class="text-blue-200/55 text-xs mt-1">Founded</div>
             </div>
-
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="index.html">Home</a>
-            <a href="about.html" class="active">About</a>
-            <a href="services.html">Services</a>
-            <a href="contact.html">Contact</a>
-        </div>
-    </nav>
-
-    <!-- Page Header -->
-    <header class="page-header">
-        <div class="container">
-            <h1>About Us</h1>
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>About</span>
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-2xl font-bold section-title font-serif">100%</div>
+                <div class="text-blue-200/55 text-xs mt-1">Black-Owned</div>
+            </div>
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-2xl font-bold section-title font-serif">5</div>
+                <div class="text-blue-200/55 text-xs mt-1">Core Values</div>
+            </div>
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-2xl font-bold section-title font-serif">4</div>
+                <div class="text-blue-200/55 text-xs mt-1">Service Pillars</div>
             </div>
         </div>
-    </header>
+    </div>
+</section>
 
-    <!-- Welcome Section -->
-    <section class="welcome">
-        <div class="container">
-            <div class="welcome-grid">
-                <div class="welcome-content animate-fade-in">
-                    <h2>Welcome to Lefa4me Trading Enterprises</h2>
-                    <p>It is my pleasure to welcome you to Lefa 4me Trading Enterprises. As the Director, I am proud to lead a team of dedicated professionals who are committed to delivering excellence in every project we undertake. Our company has grown from a passion for building and a vision of creating lasting impacts in the construction industry.</p>
-                    <p>At Lefa 4me Trading Enterprises, we believe in building more than just structures—we believe in building strong relationships with our clients, partners, and the communities we serve. Our core values of integrity, quality, and innovation are at the heart of everything we do, and we strive to ensure that every project reflects these principles.</p>
-                    <p>Whether you are here to explore our services or considering us as your trusted partner, we are dedicated to providing you with the best solutions tailored to your needs. We look forward to working with you and turning your vision into reality.</p>
-                    <div class="ceo-signature">
-                        <div class="ceo-name">Keltumets Magdeline</div>
-                        <div class="ceo-title">CEO of Company</div>
+<div class="divider-glow max-w-4xl mx-auto my-4 opacity-35"></div>
+
+<!-- COMPANY OVERVIEW -->
+<section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
+            <div class="two-col grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-5 uppercase tracking-widest">Company Overview</div>
+                    <h2 class="font-serif text-4xl section-title leading-tight mb-5">Who We Are</h2>
+                    <p class="text-blue-100/70 leading-relaxed mb-4">
+                        <strong class="text-blue-200">Lefa 4ME Trading Enterprises (PTY) Ltd</strong> is a proudly 100% black-owned cleaning and maintenance company, established in 2014 and based in Kuruman, Northern Cape. We provide reliable, professional, and affordable cleaning solutions tailored to meet the specific needs of residential, commercial, industrial, and public-sector clients.
+                    </p>
+                    <p class="text-blue-100/65 leading-relaxed">
+                        With a strong focus on quality, safety, and efficiency, Lefa 4ME delivers integrated cleaning and maintenance services that promote clean, healthy, and well-maintained environments. Our experienced team is detail-oriented and committed to excellence, ensuring consistently high standards across every project.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="glass-card rounded-3xl p-6 text-center group">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-map-pin text-blue-300 text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <p class="font-serif text-xl text-white mb-1">Kuruman · Northern Cape</p>
+                        <p class="text-blue-200/55 text-sm">576 Tshimologo Street, Maruping Village, 8460</p>
                     </div>
-                </div>
-                <div class="welcome-image">
-                    <img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Construction team">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Company Section -->
-    <section class="about-company">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Construction site">
-                </div>
-                <div class="about-content animate-fade-in">
-                    <h2>About Our Company</h2>
-                    <p>Lefa 4me Trading Enterprises is a well-established construction company that specializes in general building, renovation, maintenance, and civil works. With a proven track record of excellence, we have grown to become a trusted partner for residential, commercial, and industrial clients.</p>
-                    <p>Our team of skilled professionals is dedicated to delivering high-quality projects that meet our clients' specific needs, whether it's a new construction, a renovation, or ongoing maintenance.</p>
-                    <p>Our commitment to superior service, safety, and innovation has positioned Lefa 4me Trading Enterprises as a leader in the industry, continually striving to enhance the built environment while contributing to the community's development.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vision & Mission Section -->
-    <section class="vision-mission">
-        <div class="container">
-            <div class="vm-grid">
-                <div class="vision animate-fade-in">
-                    <h3>Our Vision</h3>
-                    <p>We aspire to become a benchmark in the construction industry, recognized for delivering high-quality projects, maintaining long-lasting client relationships, and upholding the highest standards of safety and sustainability. Our vision is to grow while staying true to our core values of quality, integrity, and client satisfaction.</p>
-                    <i class="fas fa-eye vision-icon"></i>
-                </div>
-                <div class="mission animate-fade-in">
-                    <h3>Our Mission</h3>
-                    <p>Our mission is to provide top-tier construction and maintenance services that are efficient, reliable, and tailored to our clients' requirements. We aim to consistently exceed expectations by combining expertise, innovation, and a customer-focused approach in every project we undertake.</p>
-                    <i class="fas fa-bullseye mission-icon"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Values Section -->
-    <section class="values">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Values</h2>
-                <p>The principles that guide everything we do at Lefa4me Trading Enterprises</p>
-            </div>
-
-            <div class="values-grid">
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-handshake value-icon"></i>
-                    <h4>Integrity</h4>
-                    <p>We conduct our business with honesty and transparency, ensuring trust and reliability in all our projects.</p>
-                </div>
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-award value-icon"></i>
-                    <h4>Quality</h4>
-                    <p>Excellence in every detail is our standard, ensuring that all work is completed to the highest level of craftsmanship.</p>
-                </div>
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-users value-icon"></i>
-                    <h4>Client-Centric</h4>
-                    <p>We prioritize understanding our clients' needs and work closely with them to deliver personalized and successful outcomes.</p>
-                </div>
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-shield-alt value-icon"></i>
-                    <h4>Safety</h4>
-                    <p>Safety is a top priority, ensuring the well-being of our team, clients, and the environment in all our operations.</p>
-                </div>
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-leaf value-icon"></i>
-                    <h4>Sustainability</h4>
-                    <p>We incorporate environmentally friendly practices into our projects, aiming for sustainable development in all aspects of our work.</p>
-                </div>
-                <div class="value-card animate-fade-in">
-                    <i class="fas fa-lightbulb value-icon"></i>
-                    <h4>Innovation</h4>
-                    <p>We embrace new technologies and methods to deliver better, more efficient solutions for our clients.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2>What Our Clients Say</h2>
-                <p>Hear from some of our satisfied clients</p>
-            </div>
-
-            <div class="testimonial-card animate-fade-in">
-                <i class="fas fa-quote-left quote-icon"></i>
-                <p class="testimonial-text">"Lefa 4me Trading Enterprises played a vital role in our community development project. Their dedication to the work and the community was evident from start to finish. They brought not only their skills but also a sense of partnership that made the project a huge success."</p>
-                <div class="testimonial-author">- Community Development Project Client</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact CTA Section -->
-    <section class="contact-cta">
-        <div class="container">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Contact us today to discuss your construction needs and get a free quote</p>
-            <a href="contact.html" class="btn btn-primary">Get In Touch</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <div class="footer-logo">Lefa<span>4</span>me</div>
-                    <p class="footer-tagline">Building Your Dreams, One Project at a Time</p>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Contact Us</h3>
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-phone contact-icon"></i>
-                            <span>(084) 694 1602</span>
+                    <div class="glass-card rounded-3xl p-6 flex items-center gap-4 group">
+                        <div class="w-12 h-12 flex-shrink-0 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-trophy text-blue-300 text-lg group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope contact-icon"></i>
-                            <span>lefa4me@gmail.com</span>
+                        <div>
+                            <p class="text-white font-semibold">100% Black-Owned</p>
+                            <p class="text-blue-200/55 text-sm">Level 1 B-BBEE Contributor</p>
                         </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt contact-icon"></i>
-                            <span>576 Tshimologo Street, Maruping Village, Kuruman Northern Cape, 8460</span>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 flex items-center gap-4 group">
+                        <div class="w-12 h-12 flex-shrink-0 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-calendar-check text-blue-300 text-lg group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Established 2014</p>
+                            <p class="text-blue-200/55 text-sm">10+ years of professional service</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2024 Lefa4me Trading Enterprises. All rights reserved.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="py-4 px-6">
+    <div class="max-w-6xl mx-auto vis-mis-grid grid md:grid-cols-2 gap-5 reveal">
+        <div class="glass-card rounded-3xl p-8 group">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-eye text-blue-300 text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl section-title">Our Vision</h3>
+            </div>
+            <p class="text-blue-100/68 leading-relaxed">To become South Africa's cleaning company of choice by delivering exceptional, integrated cleaning and maintenance solutions to small, medium, and large entities.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-8 group">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-bullseye text-blue-300 text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl section-title">Our Mission</h3>
+            </div>
+            <p class="text-blue-100/68 leading-relaxed">To provide high-quality, value-driven cleaning and maintenance services tailored to our clients' individual needs, while building a sustainable, innovative, and industry-leading organisation.</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider-glow max-w-4xl mx-auto my-10 opacity-30"></div>
+
+<!-- OUR VALUES -->
+<section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-4 uppercase tracking-widest">Our Values</div>
+            <h2 class="font-serif text-4xl md:text-5xl section-title mb-3">Principles That Guide Us</h2>
+            <p class="text-blue-200/55 text-sm max-w-xl mx-auto">Every interaction, every project — guided by these five unshakeable commitments.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 reveal">
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default relative">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-handshake text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Integrity</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Honest, transparent, and accountable — trust in every relationship.</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default relative">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-medal text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Quality</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Excellence in every detail, from planning to execution.</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default relative">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-users text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Client‑Centric</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Tailored solutions that deliver long-term value & successful outcomes.</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default relative">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-shield-alt text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Safety</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Protected environments for employees, clients & communities.</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default relative sm:col-span-2 lg:col-span-1">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-leaf text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Sustainability</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Eco-conscious, responsible for present and future generations.</p>
             </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            
-            // Change icon based on menu state
-            const icon = mobileMenuBtn.querySelector('i');
-            if (mobileMenu.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
+<div class="divider-glow max-w-4xl mx-auto my-4 opacity-25"></div>
+
+<!-- GOALS & OBJECTIVES -->
+<section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-8 md:p-12 text-center">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-5 uppercase tracking-widest">Strategic Direction</div>
+            <h2 class="font-serif text-4xl section-title mb-2">Goals & Objectives</h2>
+            <p class="text-blue-200/45 text-sm italic mb-8">"Expanding through chemical manufacturing & equipment supply"</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-flask text-blue-400"></i> Manufacture cleaning chemicals & detergents
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-tools text-blue-400"></i> Supply modern cleaning equipment & machinery
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-crown text-blue-400"></i> Become a recognised sector leader
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-seedling text-blue-400"></i> Promote sustainable & responsible practices
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORE SERVICES OVERVIEW -->
+<section class="py-8 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-5 uppercase tracking-widest">What We Do</div>
+            <h2 class="font-serif text-4xl section-title mb-8">Core Cleaning & Maintenance</h2>
+
+            <div class="services-2col grid md:grid-cols-2 gap-4 mb-8">
+                <div class="space-y-3">
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-wind text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Abseiling & high-rise window cleaning</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-border-all text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Stripping & sealing of floors</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-pump-soap text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Deep cleaning ablutions, kitchens & washrooms</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-cloud-sun text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Steam cleaning carpets & upholstery</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-building text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Pre-occupation & post-construction cleaning</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-toilet text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Sanitary servicing & consumables supply</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-tree text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Garden services — trimming, pruning, stump grinding</span>
+                    </div>
+                    <div class="service-item flex items-center gap-3 px-5 py-3.5 rounded-2xl">
+                        <i class="fas fa-dumpster text-blue-400 w-5 flex-shrink-0"></i>
+                        <span class="text-blue-100/80 text-sm">Waste management & hygiene systems</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl px-6 py-4 flex flex-wrap gap-2 items-center">
+                <span class="text-blue-300/70 text-xs font-semibold uppercase tracking-widest mr-2">Environments:</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Offices</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Shopping Centres</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Factories</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Clinics & Hospitals</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Schools</span>
+                <span class="shimmer-chip px-3 py-1.5 rounded-full text-xs text-blue-100">Parks & Golf Courses</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMMITMENT TO QUALITY -->
+<section class="py-10 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-10 text-center" style="animation:glowPulse 4s ease-in-out infinite;">
+            <i class="fas fa-certificate text-4xl mb-4 drop-shadow-[0_0_14px_rgba(59,130,246,0.7)]" style="background:linear-gradient(135deg,#60a5fa,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent;"></i>
+            <h3 class="font-serif text-3xl section-title mb-4">Commitment to Quality</h3>
+            <p class="text-blue-100/70 max-w-2xl mx-auto leading-relaxed">
+                Lefa 4ME is committed to delivering professional services that align with health, safety, hygiene, and environmental standards. Our approach is built on <strong class="text-blue-200">integrity, reliability, and innovation</strong>, ensuring client satisfaction across all service offerings.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="divider-glow max-w-4xl mx-auto my-6 opacity-30"></div>
+
+<!-- CONTACT MINI BAR -->
+<section class="py-10 px-6">
+    <div class="max-w-6xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="tel:0846941602" class="contact-item-hover flex items-center gap-3 px-4 py-3 rounded-2xl group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.22);">
+                        <i class="fas fa-phone-alt text-blue-300 text-sm group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div>
+                        <div class="text-blue-200/45 text-xs">Phone</div>
+                        <div class="text-white text-sm font-semibold">084 694 1602</div>
+                    </div>
+                </a>
+                <a href="mailto:lefa4me@gmail.com" class="contact-item-hover flex items-center gap-3 px-4 py-3 rounded-2xl group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.22);">
+                        <i class="fas fa-envelope text-blue-300 text-sm group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div>
+                        <div class="text-blue-200/45 text-xs">Email</div>
+                        <div class="text-white text-sm font-semibold">lefa4me@gmail.com</div>
+                    </div>
+                </a>
+                <a href="http://www.lefa4me.co.za" target="_blank" class="contact-item-hover flex items-center gap-3 px-4 py-3 rounded-2xl group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.22);">
+                        <i class="fas fa-globe text-blue-300 text-sm group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div>
+                        <div class="text-blue-200/45 text-xs">Website</div>
+                        <div class="text-white text-sm font-semibold">www.lefa4me.co.za</div>
+                    </div>
+                </a>
+                <div class="contact-item-hover flex items-center gap-3 px-4 py-3 rounded-2xl group cursor-default">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(59,130,246,0.28),rgba(96,165,250,0.12));border:1px solid rgba(96,165,250,0.22);">
+                        <i class="fas fa-map-pin text-blue-300 text-sm group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div>
+                        <div class="text-blue-200/45 text-xs">Location</div>
+                        <div class="text-white text-sm font-semibold">Kuruman, NC 8460</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative px-6 pb-8 mt-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="glass rounded-3xl p-8 text-center" style="background:linear-gradient(135deg,rgba(2,13,26,0.72),rgba(15,45,82,0.55));">
+            <div class="font-serif text-3xl md:text-4xl mb-2" style="background:linear-gradient(135deg,#fff,#93c5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;">
+                LEFA 4ME <span style="opacity:0.65;font-size:0.65em;">TRADING ENTERPRISES (PTY) LTD</span>
+            </div>
+            <div class="divider-glow max-w-xs mx-auto my-4 opacity-40"></div>
+            <p class="text-blue-200/50 text-sm">cleaning · maintenance · hygiene · supply · kuruman</p>
+            <p class="text-blue-200/30 text-xs mt-2">© 2025 Lefa 4ME Trading Enterprises – All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    /* ================================================
+       THEME TOGGLE
+    ================================================ */
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon     = document.getElementById('themeIconSun');
+    const moonIcon    = document.getElementById('themeIconMoon');
+    const body        = document.body;
+
+    // Restore saved preference (shared across all pages)
+    if (localStorage.getItem('lefa4me-theme') === 'light') applyLight();
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.contains('light-theme') ? applyDark() : applyLight();
+    });
+
+    function applyLight() {
+        body.classList.add('light-theme');
+        sunIcon.style.display  = 'inline-block';
+        moonIcon.style.display = 'none';
+        themeToggle.setAttribute('data-tooltip', 'Switch to dark mode');
+        localStorage.setItem('lefa4me-theme', 'light');
+    }
+    function applyDark() {
+        body.classList.remove('light-theme');
+        sunIcon.style.display  = 'none';
+        moonIcon.style.display = 'inline-block';
+        themeToggle.setAttribute('data-tooltip', 'Switch to light mode');
+        localStorage.setItem('lefa4me-theme', 'dark');
+    }
+
+    /* ================================================
+       MOBILE MENU
+    ================================================ */
+    const menuBtn    = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const icon = menuBtn.querySelector('i');
+        if (mobileMenu.classList.contains('active')) {
+            icon.classList.replace('fa-bars', 'fa-times');
+        } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+        }
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+        });
+    });
+
+    /* ================================================
+       SCROLL REVEAL
+    ================================================ */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 70);
+                observer.unobserve(entry.target);
             }
         });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // Close mobile menu if open
-                    mobileMenu.classList.remove('active');
-                    const icon = mobileMenuBtn.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                    
-                    // Scroll to target
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Add scroll effect to navbar
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
-            } else {
-                nav.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.05)';
-            }
-        });
-
-        // Add animation to elements when they come into view
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-fade-in');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all sections
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
-    </script>
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>

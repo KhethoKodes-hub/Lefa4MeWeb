@@ -3,889 +3,887 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lefa4me - Construction & Engineering Services</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Lefa 4ME · Cleaning, Hygiene & Maintenance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 950: '#020d1a', 900: '#0a1f38', 800: '#0f2d52', 700: '#153d6e', 600: '#1c518f', 500: '#2465b2', 400: '#3a82d4', 300: '#66a3e8' },
+                        sky: { 50: '#eef7ff', 100: '#d8edff', 200: '#b0daff', 300: '#7ac0ff', 400: '#3da0ff', 500: '#1080f5', 600: '#0060d0', 700: '#0049a8' }
+                    },
+                    fontFamily: {
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"DM Serif Display"', 'serif']
+                    },
+                    backdropBlur: { xs: '2px' },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite 1.5s',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'fade-up': 'fadeUp 0.6s ease forwards',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: { '0%,100%': {transform:'translateY(0)'}, '50%': {transform:'translateY(-16px)'} },
+                        shimmer: { '0%': {backgroundPosition:'-200% 0'}, '100%': {backgroundPosition:'200% 0'} },
+                        fadeUp: { '0%': {opacity:'0',transform:'translateY(24px)'}, '100%': {opacity:'1',transform:'translateY(0)'} },
+                        glowPulse: { '0%,100%': {boxShadow:'0 0 20px rgba(59,130,246,0.3)'}, '50%': {boxShadow:'0 0 50px rgba(59,130,246,0.7), 0 0 80px rgba(59,130,246,0.3)'} }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* CSS Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        /* Variables */
-        :root {
-            --primary-blue: #1e40af;
-            --secondary-blue: #3b82f6;
-            --accent-orange: #f97316;
-            --light-orange: #fed7aa;
-            --white: #ffffff;
-            --off-white:  #f97316;
-            --gray-light: #f97316;
-            --gray: #64748b;
-            --gray-dark: #334155;
-        }
-        /* Base Styles */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--gray-dark);
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
-            outline: none;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        /* Navigation */
-        nav {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--primary-blue);
-        }
-
-        .logo span {
-            color: var(--secondary-blue);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--gray-dark);
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary-blue);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--gray-dark);
-            background: none;
-        }
-
-        .mobile-menu {
-            display: none;
-            background-color: var(--white);
-            border-top: 1px solid var(--gray-light);
-            padding: 1rem;
-        }
-
-        .mobile-menu.active {
-            display: block;
-        }
-
-        .mobile-menu a {
-            display: block;
-            padding: 0.5rem 0;
-            color: var(--gray-dark);
-            transition: color 0.3s;
-        }
-
-        .mobile-menu a:hover {
-            color: var(--secondary-blue);
-        }
-
-        /* Hero Section */
-        .hero {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #020d1a 0%, #0a1f38 30%, #0f2d52 60%, #153d6e 100%);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue), var(--white));
+            color: #e0f0ff;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.4s ease;
         }
 
-        .hero::before {
+        /* ================================================
+           LIGHT THEME — white / blue / navy palette
+        ================================================ */
+        body.light-theme {
+            background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 30%, #eff6ff 60%, #e0f2fe 100%) !important;
+            color: #0a1f38 !important;
+        }
+        body.light-theme .bg-mesh::before {
+            background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 65%);
+        }
+        body.light-theme .bg-mesh::after {
+            background: radial-gradient(circle, rgba(30,64,175,0.08) 0%, transparent 60%);
+        }
+        body.light-theme .bg-orb { opacity: 0.4; }
+
+        /* Glass panels */
+        body.light-theme .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(219,234,254,0.55) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+            border-top-color: rgba(255,255,255,0.92);
+            border-left-color: rgba(255,255,255,0.8);
+        }
+        body.light-theme .glass-bright {
+            background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(219,234,254,0.72) 100%);
+            border: 1px solid rgba(59,130,246,0.22);
+            border-top-color: rgba(255,255,255,0.97);
+        }
+        body.light-theme .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(219,234,254,0.48) 100%);
+            border: 1px solid rgba(59,130,246,0.15);
+            border-top-color: rgba(255,255,255,0.92);
+            border-left-color: rgba(255,255,255,0.78);
+            box-shadow: 0 4px 20px rgba(30,64,175,0.07);
+        }
+        body.light-theme .glass-card:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(191,219,254,0.58) 100%);
+            border-color: rgba(59,130,246,0.32);
+            box-shadow: 0 20px 48px rgba(30,64,175,0.14), 0 0 24px rgba(59,130,246,0.1);
+        }
+
+        /* Navbar */
+        body.light-theme .navbar {
+            background: linear-gradient(135deg, rgba(255,255,255,0.84) 0%, rgba(219,234,254,0.76) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+            box-shadow: 0 8px 32px rgba(30,64,175,0.09), 0 1px 0 rgba(255,255,255,0.92) inset;
+        }
+        body.light-theme #navLinks a { color: #1d4ed8 !important; }
+        body.light-theme #navLinks a:hover { color: #0f2d52 !important; }
+
+        /* Mobile menu */
+        body.light-theme #mobileMenu {
+            background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(219,234,254,0.9) 100%);
+            border: 1px solid rgba(59,130,246,0.18);
+        }
+        body.light-theme #mobileMenu a { color: #1d4ed8; }
+
+        /* Hero / section titles */
+        body.light-theme .hero-title {
+            background: linear-gradient(135deg, #0a1f38 0%, #1d4ed8 55%, #2563eb 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        body.light-theme .section-title {
+            background: linear-gradient(135deg, #0a1f38 0%, #1d4ed8 65%, #3b82f6 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        /* Text colours */
+        body.light-theme .text-blue-200\/80,
+        body.light-theme .text-blue-100\/70,
+        body.light-theme .text-blue-100\/80,
+        body.light-theme .text-blue-200\/60,
+        body.light-theme .text-blue-100 { color: #1e3a5f !important; }
+        body.light-theme .text-blue-200\/55 { color: #2d5a8e !important; }
+        body.light-theme .text-blue-200\/50 { color: #3a6fa8 !important; }
+        body.light-theme .text-blue-200\/35 { color: #5588bb !important; }
+        body.light-theme .text-white { color: #0a1f38 !important; }
+        body.light-theme strong.text-blue-200,
+        body.light-theme p strong { color: #1d4ed8 !important; }
+        body.light-theme .text-blue-300 { color: #1d4ed8 !important; }
+        body.light-theme .text-blue-300\/70 { color: #2563eb !important; }
+        body.light-theme .text-blue-400 { color: #2563eb !important; }
+        body.light-theme .text-xs.text-blue-300 { color: #1d4ed8 !important; }
+
+        /* Shimmer chips */
+        body.light-theme .shimmer-chip {
+            background: linear-gradient(90deg, rgba(219,234,254,0.72) 25%, rgba(191,219,254,0.9) 50%, rgba(219,234,254,0.72) 75%);
+            border: 1px solid rgba(59,130,246,0.22);
+            color: #1d4ed8;
+        }
+
+        /* Buttons */
+        body.light-theme .btn-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(219,234,254,0.7) 100%);
+            border: 1px solid rgba(59,130,246,0.28);
+            color: #0f2d52;
+            box-shadow: 0 4px 16px rgba(30,64,175,0.1), inset 0 1px 0 rgba(255,255,255,0.82);
+        }
+        body.light-theme .btn-glass:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(191,219,254,0.8) 100%);
+            border-color: rgba(59,130,246,0.48);
+            color: #0f2d52;
+        }
+
+        /* Form inputs */
+        body.light-theme .form-input {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(219,234,254,0.62) 100%);
+            border: 1px solid rgba(59,130,246,0.2);
+            color: #0a1f38;
+        }
+        body.light-theme .form-input::placeholder { color: rgba(30,64,175,0.42); }
+        body.light-theme .form-input:focus {
+            border-color: rgba(37,99,235,0.52);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+            background: rgba(255,255,255,0.96);
+        }
+
+        /* Dividers */
+        body.light-theme .divider-glow {
+            background: linear-gradient(90deg, transparent, rgba(37,99,235,0.35), rgba(96,165,250,0.55), rgba(37,99,235,0.35), transparent);
+        }
+
+        /* Contact links */
+        body.light-theme a.text-white { color: #0f2d52 !important; }
+        body.light-theme a.text-white:hover { color: #1d4ed8 !important; }
+
+        /* Footer glass override for light */
+        body.light-theme footer .glass {
+            background: linear-gradient(135deg, rgba(219,234,254,0.65) 0%, rgba(191,219,254,0.5) 100%) !important;
+        }
+
+        /* Hover states */
+        body.light-theme .hover\:bg-white\/15:hover { background: rgba(219,234,254,0.65) !important; }
+
+        /* ================================================
+           EXISTING DARK THEME BASE STYLES (unchanged)
+        ================================================ */
+        .bg-mesh {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .bg-mesh::before {
             content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(30, 58, 138, 0.9), rgba(37, 99, 235, 0.7));
-            z-index: 1;
+            position: absolute; width: 80vw; height: 80vw;
+            max-width: 900px; max-height: 900px; top: -20%; left: -20%;
+            background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 65%);
+            animation: float 12s ease-in-out infinite;
         }
-
-        .hero::after {
+        .bg-mesh::after {
             content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
+            position: absolute; width: 60vw; height: 60vw;
+            max-width: 700px; max-height: 700px; bottom: -10%; right: -15%;
+            background: radial-gradient(circle, rgba(29,78,216,0.2) 0%, transparent 60%);
+            animation: float 10s ease-in-out infinite reverse 2s;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: var(--white);
-            padding: 2rem 0;
+        .bg-orb {
+            position: fixed; border-radius: 50%; filter: blur(80px);
+            pointer-events: none; z-index: 0; transition: opacity 0.5s ease;
         }
-
-        .hero h2 {
-            font-size: 3.5rem;
-            font-weight: bold;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
+        .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-top-color: rgba(255,255,255,0.3);
+            border-left-color: rgba(255,255,255,0.25);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        .glass-bright {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.07) 100%);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-top-color: rgba(255,255,255,0.45);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.13) 0%, rgba(120,160,220,0.05) 100%);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-top-color: rgba(255,255,255,0.28);
+            border-left-color: rgba(255,255,255,0.2);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative; overflow: hidden;
         }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-primary {
-            background-color: var(--white);
-            color: var(--primary-blue);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--light-blue);
-            transform: scale(1.05);
-        }
-
-        .btn-secondary {
-            border: 2px solid var(--white);
-            color: var(--white);
-            background: transparent;
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--white);
-            color: var(--primary-blue);
-            transform: scale(1.05);
-        }
-
-        /* About Section */
-        .about {
-            background-color: rgba(255, 255, 255, 0.95);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about h3 {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .about p {
-            font-size: 1.125rem;
-            color: var(--gray-dark);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .features {
-            margin-top: 1.5rem;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .feature-icon {
-            color: var(--secondary-blue);
-            font-size: 1.5rem;
-        }
-
-        .about-image {
-            height: 400px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Services Section */
-        .services {
-            position: relative;
-        }
-
-        .services::before {
+        .glass-card::before {
             content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--light-blue), var(--white));
-            opacity: 0.9;
-            z-index: -1;
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
         }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
+        .glass-card:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(120,160,220,0.1) 100%);
+            border-color: rgba(255,255,255,0.3);
+            border-top-color: rgba(255,255,255,0.55);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 32px 60px -12px rgba(0,0,0,0.5), 0 0 40px -10px rgba(59,130,246,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
         }
-
-        .section-header h3 {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
+        .glass-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.3s;
         }
-
-        .section-header p {
-            font-size: 1.125rem;
-            color: var(--gray-dark);
-            max-width: 600px;
-            margin: 0 auto;
+        .glass-card:hover::after { opacity: 1; }
+        .btn-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-top-color: rgba(255,255,255,0.55);
+            color: #fff; transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3);
+            position: relative; overflow: hidden;
         }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
+        .btn-glass::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
         }
-
-        .service-card {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
+        .btn-glass:hover::before { left: 100%; }
+        .btn-glass:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.15) 100%);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 20px rgba(59,130,246,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
         }
-
-        .service-card:hover {
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            transform: translateY(-8px);
+        .btn-glow {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6, #60a5fa);
+            box-shadow: 0 4px 20px rgba(59,130,246,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; transition: all 0.25s ease;
+            position: relative; overflow: hidden;
         }
-
-        .service-icon {
-            color: var(--secondary-blue);
-            font-size: 3rem;
-            margin-bottom: 1rem;
+        .btn-glow::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
         }
-
-        .service-card h4 {
-            font-size: 1.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
+        .btn-glow:hover::before { left: 100%; }
+        .btn-glow:hover {
+            background: linear-gradient(135deg, #2563eb, #60a5fa, #93c5fd);
+            box-shadow: 0 8px 32px rgba(59,130,246,0.7), 0 0 40px rgba(59,130,246,0.35);
+            transform: translateY(-3px) scale(1.04);
         }
-
-        .service-card p {
-            color: var(--gray);
-            line-height: 1.6;
+        .navbar {
+            background: linear-gradient(135deg, rgba(2,13,26,0.75) 0%, rgba(15,45,82,0.6) 100%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-top-color: rgba(255,255,255,0.22);
+            box-shadow: 0 8px 40px -10px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.1) inset;
+            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
         }
-
-        /* Why Choose Us Section */
-        .why-choose-us {
-            background-color: rgba(255, 255, 255, 0.95);
+        .hero-title {
+            background: linear-gradient(135deg, #ffffff 0%, #b3d4ff 40%, #60a5fa 70%, #93c5fd 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            transition: background 0.5s ease;
         }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+        .shimmer-chip {
+            background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.08) 75%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            border: 1px solid rgba(255,255,255,0.2);
         }
-
-        .stat-item {
-            text-align: center;
-            padding: 1.5rem;
+        .section-title {
+            background: linear-gradient(135deg, #ffffff 0%, #bfdbfe 50%, #93c5fd 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            transition: background 0.5s ease;
         }
-
-        .stat-circle {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background-color: var(--light-blue);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
+        .icon-glow {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 8px rgba(59,130,246,0.6));
         }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--secondary-blue);
+        .value-card-inner { position: relative; overflow: hidden; }
+        .value-card-inner::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s;
         }
-
-        .stat-item h4 {
-            font-size: 1.25rem;
-            color: var(--primary-blue);
-            margin-bottom: 0.5rem;
+        .value-card-inner:hover::before { opacity: 1; }
+        .form-input {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-top-color: rgba(255,255,255,0.25);
+            color: white; transition: all 0.2s;
         }
-
-        .stat-item p {
-            color: var(--gray);
+        .form-input::placeholder { color: rgba(255,255,255,0.4); }
+        .form-input:focus {
+            outline: none; border-color: rgba(96,165,250,0.6);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2), 0 0 20px rgba(59,130,246,0.15);
+            background: linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.06) 100%);
         }
-
-        /* Contact Section */
-        .contact {
-            position: relative;
+        .divider-glow {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.6), rgba(147,197,253,0.8), rgba(59,130,246,0.6), transparent);
+            transition: background 0.5s ease;
         }
-
-        .contact::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-            opacity: 0.95;
-            z-index: -2;
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        #mobileMenu {
+            display: none;
+            background: linear-gradient(135deg, rgba(2,13,26,0.9) 0%, rgba(15,45,82,0.85) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: background 0.5s ease;
         }
-
-        .contact::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.1;
-            z-index: -1;
+        #mobileMenu.active { display: block; }
+        @keyframes orbDrift {
+            0%,100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.97); }
         }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .contact-info {
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 8px;
-        }
-
-        .contact-info h4 {
-            font-size: 1.75rem;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .contact-icon {
-            color: rgba(219, 234, 254, 0.7);
-            font-size: 1.5rem;
-            margin-top: 0.25rem;
-        }
-
-        .contact-details p:first-child {
-            color: var(--white);
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .contact-details p:last-child {
-            color: rgba(219, 234, 254, 0.9);
-        }
-
-        .contact-form {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        .contact-form h4 {
-            font-size: 1.75rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--gray-light);
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--secondary-blue);
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-        }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background-color: var(--secondary-blue);
-            color: var(--white);
-            padding: 0.75rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-submit:hover {
-            background-color: var(--primary-blue);
-            transform: scale(1.02);
-        }
-
-        /* Footer */
-        footer {
-            background-color: #0f172a;
-            color: var(--white);
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-logo span {
-            color: var(--secondary-blue);
-        }
-
-        .footer-tagline {
-            color: rgba(219, 234, 254, 0.8);
-            margin-bottom: 1rem;
-        }
-
-        .footer-copyright {
-            color: rgba(219, 234, 254, 0.6);
-            font-size: 0.875rem;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 1024px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero h2 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.25rem;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
+            .hero-title { font-size: 2.6rem !important; }
+            .about-grid { grid-template-columns: 1fr !important; }
+            .contact-grid { grid-template-columns: 1fr !important; }
+            .vis-mis-grid { grid-template-columns: 1fr !important; }
         }
+        @media (max-width: 480px) { .hero-title { font-size: 2rem !important; } }
 
-        /* Animation */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* ================================================
+           THEME TOGGLE BUTTON STYLES
+        ================================================ */
+        #themeToggle {
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* dark mode defaults */
+            background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(59,130,246,0.22) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.28);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 20px rgba(59,130,246,0.18);
         }
+        #themeToggle:hover {
+            transform: scale(1.13) rotate(18deg);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(59,130,246,0.4);
+        }
+        body.light-theme #themeToggle {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(191,219,254,0.72) 100%);
+            border: 1px solid rgba(59,130,246,0.32);
+            box-shadow: 0 8px 32px rgba(30,64,175,0.14), 0 0 20px rgba(59,130,246,0.08);
+        }
+        body.light-theme #themeToggle:hover {
+            box-shadow: 0 12px 40px rgba(30,64,175,0.24), 0 0 30px rgba(59,130,246,0.18);
+        }
+        #themeToggle .fa-sun  { color: #fbbf24; }
+        #themeToggle .fa-moon { color: #93c5fd; }
+        body.light-theme #themeToggle .fa-sun { color: #d97706; }
 
-        .animate-fade-in {
-            animation: fadeIn 1s ease-out;
+        /* Tooltip */
+        #themeToggle { position: relative; }
+        #themeToggle::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: calc(100% + 12px); top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10,31,56,0.92);
+            color: #e0f0ff;
+            padding: 5px 11px; border-radius: 8px;
+            font-size: 12px; white-space: nowrap;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border: 1px solid rgba(255,255,255,0.14);
         }
+        body.light-theme #themeToggle::after {
+            background: rgba(255,255,255,0.92);
+            color: #0a1f38;
+            border-color: rgba(59,130,246,0.18);
+        }
+        #themeToggle:hover::after { opacity: 1; }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container nav-container">
-            <div class="logo">Lefa<span>4</span>me</div>
-            
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="about.html">About</a>
-                <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+
+<!-- THEME TOGGLE BUTTON -->
+<div class="fixed bottom-6 right-6 z-[9999]">
+    <button id="themeToggle"
+            data-tooltip="Switch to light mode"
+            class="w-14 h-14 rounded-full flex items-center justify-center text-xl shadow-2xl text-white">
+        <i class="fas fa-sun"  id="themeIconSun"  style="display:none;"></i>
+        <i class="fas fa-moon" id="themeIconMoon"></i>
+    </button>
+</div>
+
+<!-- Floating background orbs -->
+<div class="bg-mesh"></div>
+<div class="bg-orb" style="width:500px;height:500px;top:10%;left:5%;background:radial-gradient(circle,rgba(29,78,216,0.12),transparent 70%);animation:orbDrift 15s ease-in-out infinite;"></div>
+<div class="bg-orb" style="width:400px;height:400px;bottom:20%;right:10%;background:radial-gradient(circle,rgba(59,130,246,0.1),transparent 70%);animation:orbDrift 18s ease-in-out infinite reverse 3s;"></div>
+<div class="bg-orb" style="width:300px;height:300px;top:60%;left:40%;background:radial-gradient(circle,rgba(96,165,250,0.08),transparent 70%);animation:orbDrift 12s ease-in-out infinite 6s;"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl rounded-full z-[999]">
+    <div class="flex items-center justify-between px-6 py-3">
+        <div class="font-serif text-2xl font-bold" style="background:linear-gradient(135deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent;">
+            LEFA <span style="background:linear-gradient(135deg,#60a5fa,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;">4ME</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8" id="navLinks">
+            <a href="#home"     class="text-blue-100/80 hover:text-white text-sm font-medium transition-all duration-200 hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.8)] relative group">home<span    class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300"></span></a>
+            <a href="about.html"    class="text-blue-100/80 hover:text-white text-sm font-medium transition-all duration-200 hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.8)] relative group">about<span   class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300"></span></a>
+            <a href="services.html" class="text-blue-100/80 hover:text-white text-sm font-medium transition-all duration-200 hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.8)] relative group">services<span class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300"></span></a>
+            <a href="contact.html"  class="btn-glow px-5 py-2 rounded-full text-sm font-semibold">Contact</a>
+        </div>
+        <button class="md:hidden text-white text-xl" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+    <div id="mobileMenu" class="rounded-2xl mt-2 mx-2">
+        <div class="flex flex-col p-4 gap-3">
+            <a href="#home"     class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">home</a>
+            <a href="#about"    class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">about</a>
+            <a href="#services" class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">services</a>
+            <a href="#values"   class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">values</a>
+            <a href="#contact"  class="text-blue-100 hover:text-white py-2 px-4 rounded-xl hover:bg-white/10 transition-all font-medium">contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
+    <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full border border-blue-400/10 animate-float" style="animation-duration:8s;"></div>
+    <div class="absolute bottom-1/3 right-1/4 w-48 h-48 rounded-full border border-sky-300/10 animate-float-slow"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-white/5"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center gap-2 shimmer-chip px-5 py-2 rounded-full text-sm text-blue-100 font-medium mb-8 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+            100% Black-Owned · Kuruman, Northern Cape · Est. 2014
+        </div>
+
+        <h1 class="hero-title font-serif text-6xl md:text-7xl lg:text-8xl leading-tight mb-6">
+            Clean.<br><em>Maintain.</em><br>Supply.
+        </h1>
+
+        <p class="text-blue-200/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+            Delivering exceptional integrated cleaning & maintenance solutions across residential, commercial, industrial & public-sector spaces in South Africa.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="services.html" class="btn-glow px-8 py-4 rounded-full font-semibold text-base flex items-center gap-2">
+                <i class="fas fa-broom"></i> Explore Services
+            </a>
+            <a href="contact.html" class="btn-glass px-8 py-4 rounded-full font-semibold text-base flex items-center gap-2">
+                <i class="fas fa-envelope"></i> Request Quote
+            </a>
+        </div>
+
+        <div class="mt-16 grid grid-cols-3 gap-4 max-w-xl mx-auto">
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-3xl font-bold section-title font-serif">10+</div>
+                <div class="text-blue-200/60 text-xs mt-1">Years Experience</div>
             </div>
-
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="contact.html">Contact</a>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container hero-content animate-fade-in">
-            <h2>Building Excellence,<br>Delivering Quality</h2>
-            <p>Your trusted partner for plumbing, roofing, construction, and civil engineering solutions</p>
-            <div class="hero-buttons">
-                <a href="services.html" class="btn btn-primary">Our Services</a>
-                <a href="contact.html" class="btn btn-secondary">Get a Quote</a>
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-3xl font-bold section-title font-serif">4</div>
+                <div class="text-blue-200/60 text-xs mt-1">Service Pillars</div>
+            </div>
+            <div class="glass rounded-2xl py-4 px-3 text-center">
+                <div class="text-3xl font-bold section-title font-serif">∞</div>
+                <div class="text-blue-200/60 text-xs mt-1">Dedication</div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-grid">
+<div class="divider-glow mx-auto max-w-4xl my-4 opacity-40"></div>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
+            <div class="about-grid grid md:grid-cols-2 gap-10 items-center">
                 <div>
-                    <h3>About Lefa4me</h3>
-                    <p>Lefa4me is a leading construction and engineering company dedicated to delivering exceptional quality in every project we undertake. With years of experience in the industry, we've built a reputation for reliability, professionalism, and excellence.</p>
-                    <p>Our team of skilled professionals combines technical expertise with innovative solutions to meet and exceed our clients' expectations. From residential projects to large-scale commercial developments, we handle every job with the same commitment to quality and attention to detail.</p>
-                    <div class="features">
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle feature-icon"></i>
-                            <span>Licensed & Certified Professionals</span>
+                    <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-5 uppercase tracking-widest">About Us</div>
+                    <h2 class="font-serif text-4xl md:text-5xl section-title mb-4 leading-tight">Lefa 4ME Trading Enterprises <em>(PTY) Ltd</em></h2>
+                    <p class="text-blue-100/70 text-base leading-relaxed mb-8">Proudly <strong class="text-blue-200">100% black-owned</strong> cleaning & maintenance company, established in 2014 and based in <strong class="text-blue-200">Kuruman, Northern Cape</strong>. We deliver reliable, professional, and affordable cleaning solutions for residential, commercial, industrial, and public-sector clients.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 glass px-5 py-3 rounded-2xl group hover:bg-white/15 transition-all duration-300">
+                            <i class="fas fa-check-circle text-blue-400 text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="text-blue-100/80 text-sm">Integrated cleaning & maintenance solutions</span>
                         </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle feature-icon"></i>
-                            <span>Quality Workmanship Guaranteed</span>
+                        <div class="flex items-center gap-3 glass px-5 py-3 rounded-2xl group hover:bg-white/15 transition-all duration-300">
+                            <i class="fas fa-check-circle text-blue-400 text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="text-blue-100/80 text-sm">Detail-oriented & experienced professional team</span>
                         </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle feature-icon"></i>
-                            <span>Competitive Pricing</span>
+                        <div class="flex items-center gap-3 glass px-5 py-3 rounded-2xl group hover:bg-white/15 transition-all duration-300">
+                            <i class="fas fa-check-circle text-blue-400 text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="text-blue-100/80 text-sm">Safety-first, eco-conscious practices</span>
                         </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle feature-icon"></i>
-                            <span>On-Time Project Completion</span>
+                        <div class="flex items-center gap-3 glass px-5 py-3 rounded-2xl group hover:bg-white/15 transition-all duration-300">
+                            <i class="fas fa-check-circle text-blue-400 text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="text-blue-100/80 text-sm">Healthy, well-maintained environments</span>
                         </div>
                     </div>
                 </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800" alt="Construction site">
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden h-80 md:h-96 relative" style="box-shadow:0 20px 60px -10px rgba(0,0,0,0.6),0 0 40px rgba(59,130,246,0.2);">
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800" alt="Cleaning professionals" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 glass-bright px-5 py-3 rounded-2xl text-sm font-semibold text-white shadow-xl" style="animation:float 6s ease-in-out infinite;">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i> Top-Rated Service
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h3>Our Services</h3>
-                <p>Comprehensive construction and engineering solutions tailored to your needs</p>
+<!-- VISION & MISSION -->
+<section class="py-8 px-6">
+    <div class="max-w-6xl mx-auto vis-mis-grid grid md:grid-cols-2 gap-6 reveal">
+        <div class="glass-card rounded-3xl p-8 group">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.3);">
+                    <i class="fas fa-eye text-blue-300 text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl section-title">Our Vision</h3>
             </div>
+            <p class="text-blue-100/70 leading-relaxed">To become South Africa's cleaning company of choice by delivering exceptional, integrated cleaning and maintenance solutions to small, medium, and large entities.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-8 group">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.3);">
+                    <i class="fas fa-bullseye text-blue-300 text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl section-title">Our Mission</h3>
+            </div>
+            <p class="text-blue-100/70 leading-relaxed">To provide high-quality, value-driven cleaning and maintenance services tailored to clients' individual needs, while building a sustainable, innovative, and industry-leading organisation.</p>
+        </div>
+    </div>
+</section>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-faucet service-icon"></i>
-                    <h4>Plumbing Services</h4>
-                    <p>Professional plumbing installations, repairs, and maintenance for residential and commercial properties.</p>
+<div class="divider-glow mx-auto max-w-4xl my-8 opacity-30"></div>
+
+<!-- VALUES -->
+<section id="values" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-4 uppercase tracking-widest">Our Values</div>
+            <h2 class="font-serif text-4xl md:text-5xl section-title mb-3">Principles That Drive Us</h2>
+            <p class="text-blue-200/60 text-base max-w-xl mx-auto">Every project, every client, every interaction — guided by these core commitments.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 reveal">
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);transition:all 0.3s;">
+                    <i class="fas fa-handshake text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-home service-icon"></i>
-                    <h4>Roofing Solutions</h4>
-                    <p>Expert roofing installation, repair, and waterproofing services to protect your property.</p>
+                <h4 class="font-semibold text-white mb-2">Integrity</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Honest, transparent & accountable</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-medal text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-tools service-icon"></i>
-                    <h4>Renovations</h4>
-                    <p>Complete renovation services to transform your space with quality craftsmanship.</p>
+                <h4 class="font-semibold text-white mb-2">Quality</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Excellence in every detail</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-users text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-hard-hat service-icon"></i>
-                    <h4>Civil Engineering</h4>
-                    <p>Comprehensive civil engineering solutions for infrastructure and construction projects.</p>
+                <h4 class="font-semibold text-white mb-2">Client‑Centric</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Tailored solutions & long-term value</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-shield-alt text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Safety</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Protected environments for all</p>
+            </div>
+            <div class="glass-card value-card-inner rounded-3xl p-6 text-center group cursor-default col-span-2 md:col-span-1">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(96,165,250,0.1));border:1px solid rgba(96,165,250,0.25);">
+                    <i class="fas fa-leaf text-blue-300 text-xl group-hover:scale-125 transition-transform duration-300"></i>
+                </div>
+                <h4 class="font-semibold text-white mb-2">Sustainability</h4>
+                <p class="text-blue-200/55 text-xs leading-relaxed">Eco-conscious & responsible</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider-glow mx-auto max-w-4xl my-4 opacity-30"></div>
+
+<!-- SERVICES -->
+<section id="services" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-4 uppercase tracking-widest">What We Do</div>
+            <h2 class="font-serif text-4xl md:text-5xl section-title mb-3">Expert Services</h2>
+            <p class="text-blue-200/60 text-base max-w-xl mx-auto">Integrated cleaning · garden · hygiene · supply — delivered with precision and care.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+            <div class="glass-card rounded-3xl p-7 group">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,0.4);">
+                    <i class="fas fa-wind text-white text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-white mb-3">Cleaning</h3>
+                <p class="text-blue-200/60 text-sm leading-relaxed">Abseiling & high‑rise window cleaning, floor stripping & sealing, deep ablution/kitchen cleans, steam carpet cleaning, post‑construction clean, sanitary unit servicing.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-7 group">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,0.4);">
+                    <i class="fas fa-tree text-white text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-white mb-3">Garden Services</h3>
+                <p class="text-blue-200/60 text-sm leading-relaxed">Tree removal & trimming, hedge pruning, power line clearing, stump grinding, site & land clearing, ongoing maintenance for homes, schools, parks, golf courses.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-7 group">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,0.4);">
+                    <i class="fas fa-trash-alt text-white text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-white mb-3">Waste & Hygiene</h3>
+                <p class="text-blue-200/60 text-sm leading-relaxed">General waste collection, site clearing, pest control, hygiene system installation & ongoing servicing.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-7 group">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,0.4);">
+                    <i class="fas fa-box-open text-white text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-white mb-3">Supply</h3>
+                <p class="text-blue-200/60 text-sm leading-relaxed">Cleaning chemicals, materials & equipment, Personal Protective Equipment (PPE), groceries & hygiene consumables.</p>
+            </div>
+        </div>
+        <div class="text-center mt-12 reveal">
+            <p class="text-blue-300/70 text-sm font-semibold uppercase tracking-widest mb-5">Environments We Serve</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <span class="shimmer-chip px-5 py-2.5 rounded-full text-sm text-blue-100 font-medium transition-all hover:bg-white/20 hover:scale-105 cursor-default backdrop-blur-sm"><i class="fas fa-building mr-2 text-blue-400"></i>Offices & Office Parks</span>
+                <span class="shimmer-chip px-5 py-2.5 rounded-full text-sm text-blue-100 font-medium transition-all hover:bg-white/20 hover:scale-105 cursor-default backdrop-blur-sm"><i class="fas fa-shopping-cart mr-2 text-blue-400"></i>Shopping Centres</span>
+                <span class="shimmer-chip px-5 py-2.5 rounded-full text-sm text-blue-100 font-medium transition-all hover:bg-white/20 hover:scale-105 cursor-default backdrop-blur-sm"><i class="fas fa-industry mr-2 text-blue-400"></i>Factories & Industrial</span>
+                <span class="shimmer-chip px-5 py-2.5 rounded-full text-sm text-blue-100 font-medium transition-all hover:bg-white/20 hover:scale-105 cursor-default backdrop-blur-sm"><i class="fas fa-hospital mr-2 text-blue-400"></i>Clinics & Hospitals</span>
+                <span class="shimmer-chip px-5 py-2.5 rounded-full text-sm text-blue-100 font-medium transition-all hover:bg-white/20 hover:scale-105 cursor-default backdrop-blur-sm"><i class="fas fa-school mr-2 text-blue-400"></i>Schools & Public Sector</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GOALS -->
+<section class="py-12 px-6">
+    <div class="max-w-6xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-8 md:p-12 text-center">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-4 uppercase tracking-widest">Our Goals</div>
+            <h2 class="font-serif text-4xl section-title mb-3">Goals & Objectives</h2>
+            <p class="text-blue-200/50 text-sm mb-8 italic">"Expanding through chemical manufacturing & equipment supply"</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-flask text-blue-400"></i> Manufacture cleaning chemicals & detergents
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-tools text-blue-400"></i> Supply modern cleaning equipment & machinery
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-trophy text-blue-400"></i> Become recognised leader in cleaning sector
+                </div>
+                <div class="glass px-5 py-3 rounded-2xl text-sm text-blue-100 font-medium flex items-center gap-2 hover:bg-white/15 transition-all hover:scale-105 cursor-default">
+                    <i class="fas fa-seedling text-blue-400"></i> Promote sustainable & environmentally responsible practices
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-choose-us">
-        <div class="container">
-            <div class="section-header">
-                <h3>Why Choose Lefa4me?</h3>
+<!-- COMMITMENT -->
+<section class="py-8 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-8 text-center" style="animation:glowPulse 4s ease-in-out infinite;">
+            <i class="fas fa-star text-yellow-400 text-4xl mb-4 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]"></i>
+            <h3 class="font-serif text-3xl section-title mb-3">Commitment to Quality</h3>
+            <p class="text-blue-100/70 max-w-2xl mx-auto leading-relaxed">Lefa 4ME is committed to delivering professional services that align with health, safety, hygiene, and environmental standards. Our approach is built on <strong class="text-blue-200">integrity, reliability, and innovation</strong>, ensuring client satisfaction across all service offerings.</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider-glow mx-auto max-w-4xl my-8 opacity-30"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs text-blue-300 font-semibold mb-4 uppercase tracking-widest">Get In Touch</div>
+            <h2 class="font-serif text-4xl md:text-5xl section-title mb-3">Let's Talk Clean</h2>
+            <p class="text-blue-200/60 text-base">Kuruman · Northern Cape · we're ready to assist</p>
+        </div>
+        <div class="contact-grid grid md:grid-cols-2 gap-6 reveal">
+            <div class="glass-card rounded-3xl p-8">
+                <h3 class="font-serif text-2xl text-white mb-6">Contact Details</h3>
+                <div class="space-y-5">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-phone-alt text-blue-300"></i>
+                        </div>
+                        <div>
+                            <div class="text-blue-200/50 text-xs mb-0.5">Phone</div>
+                            <a href="tel:0846941602" class="text-white font-semibold hover:text-blue-300 transition-colors">084 694 1602</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-envelope text-blue-300"></i>
+                        </div>
+                        <div>
+                            <div class="text-blue-200/50 text-xs mb-0.5">Email</div>
+                            <a href="mailto:lefa4me@gmail.com" class="text-white font-semibold hover:text-blue-300 transition-colors">lefa4me@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-globe text-blue-300"></i>
+                        </div>
+                        <div>
+                            <div class="text-blue-200/50 text-xs mb-0.5">Website</div>
+                            <a href="http://www.lefa4me.co.za" target="_blank" class="text-white font-semibold hover:text-blue-300 transition-colors">www.lefa4me.co.za</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform mt-0.5" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(96,165,250,0.15));border:1px solid rgba(96,165,250,0.25);">
+                            <i class="fas fa-map-pin text-blue-300"></i>
+                        </div>
+                        <div>
+                            <div class="text-blue-200/50 text-xs mb-0.5">Address</div>
+                            <span class="text-white font-semibold">576 Tshimologo Street,<br>Maruping Village, Kuruman, 8460</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-circle">
-                        <span class="stat-number">10+</span>
-                    </div>
-                    <h4>Years Experience</h4>
-                    <p>Proven track record of successful projects</p>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-circle">
-                        <span class="stat-number">500+</span>
-                    </div>
-                    <h4>Projects Completed</h4>
-                    <p>Delivering excellence across various sectors</p>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-circle">
-                        <span class="stat-number">100%</span>
-                    </div>
-                    <h4>Client Satisfaction</h4>
-                    <p>Committed to exceeding expectations</p>
-                </div>
+            <div class="glass-card rounded-3xl p-8">
+                <h3 class="font-serif text-2xl text-white mb-6">Send a Message</h3>
+                <form id="contactForm">
+                    <input type="text"  class="form-input w-full px-5 py-3.5 rounded-2xl mb-4 text-sm" placeholder="Your name" required>
+                    <input type="email" class="form-input w-full px-5 py-3.5 rounded-2xl mb-4 text-sm" placeholder="Email address" required>
+                    <input type="tel"   class="form-input w-full px-5 py-3.5 rounded-2xl mb-4 text-sm" placeholder="Phone (optional)">
+                    <textarea          class="form-input w-full px-5 py-3.5 rounded-2xl mb-5 text-sm" rows="4" placeholder="Tell us about your cleaning, garden or supply needs..."></textarea>
+                    <button type="submit" class="btn-glow w-full py-4 rounded-2xl font-semibold text-base transition-all">
+                        <i class="fas fa-paper-plane mr-2"></i> Request Cleaning Quote
+                    </button>
+                </form>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h3 style="color: white;">Get In Touch</h3>
-                <p style="color: rgba(219, 234, 254, 0.9);">Ready to start your next project? Contact us today!</p>
+<!-- FOOTER -->
+<footer class="relative mt-8 px-6 pb-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="glass rounded-3xl p-8 text-center" style="background:linear-gradient(135deg,rgba(2,13,26,0.7),rgba(15,45,82,0.5));">
+            <div class="font-serif text-3xl md:text-4xl mb-2" style="background:linear-gradient(135deg,#fff,#93c5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;">
+                LEFA 4ME <span style="opacity:0.7;font-size:0.7em;">TRADING ENTERPRISES (PTY) LTD</span>
             </div>
-
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h4>Contact Information</h4>
-                    <div class="contact-item">
-                        <i class="fas fa-phone contact-icon"></i>
-                        <div class="contact-details">
-                            <p>Phone</p>
-                            <p>+27 XX XXX XXXX</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope contact-icon"></i>
-                        <div class="contact-details">
-                            <p>Email</p>
-                            <p>info@lefa4me.co.za</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt contact-icon"></i>
-                        <div class="contact-details">
-                            <p>Location</p>
-                            <p>Johannesburg, South Africa</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form">
-                    <h4>Send Us a Message</h4>
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" class="form-control" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" class="form-control" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" class="form-control" placeholder="Your Phone">
-                        </div>
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Your Message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-submit">Send Message</button>
-                    </form>
-                </div>
-            </div>
+            <div class="divider-glow mx-auto max-w-xs my-4 opacity-40"></div>
+            <p class="text-blue-200/50 text-sm">cleaning · maintenance · hygiene · supply · kuruman</p>
+            <p class="text-blue-200/35 text-xs mt-2">© 2025 Lefa 4ME Trading Enterprises – All Rights Reserved</p>
         </div>
-    </section>
+    </div>
+</footer>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-logo">Lefa<span>4</span>me</div>
-            <p class="footer-tagline">Building Your Dreams, One Project at a Time</p>
-            <p class="footer-copyright">© 2024 Lefa4me. All rights reserved.</p>
-        </div>
-    </footer>
+<script>
+    /* ================================================
+       THEME TOGGLE
+    ================================================ */
+    const themeToggle  = document.getElementById('themeToggle');
+    const sunIcon      = document.getElementById('themeIconSun');
+    const moonIcon     = document.getElementById('themeIconMoon');
+    const body         = document.body;
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            
-            // Change icon based on menu state
-            const icon = mobileMenuBtn.querySelector('i');
-            if (mobileMenu.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
+    // Restore saved preference
+    if (localStorage.getItem('lefa4me-theme') === 'light') applyLight();
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+    themeToggle.addEventListener('click', () => {
+        body.classList.contains('light-theme') ? applyDark() : applyLight();
+    });
+
+    function applyLight() {
+        body.classList.add('light-theme');
+        sunIcon.style.display  = 'inline-block';
+        moonIcon.style.display = 'none';
+        themeToggle.setAttribute('data-tooltip', 'Switch to dark mode');
+        localStorage.setItem('lefa4me-theme', 'light');
+    }
+    function applyDark() {
+        body.classList.remove('light-theme');
+        sunIcon.style.display  = 'none';
+        moonIcon.style.display = 'inline-block';
+        themeToggle.setAttribute('data-tooltip', 'Switch to light mode');
+        localStorage.setItem('lefa4me-theme', 'dark');
+    }
+
+    /* ================================================
+       MOBILE MENU
+    ================================================ */
+    const menuBtn    = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Smooth scroll & close menu
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const id = this.getAttribute('href');
+            if (id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
                 e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // Close mobile menu if open
-                    mobileMenu.classList.remove('active');
-                    const icon = mobileMenuBtn.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                    
-                    // Scroll to target
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Contact Form Submission
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(this);
-            const name = this.querySelector('input[type="text"]').value;
-            const email = this.querySelector('input[type="email"]').value;
-            const phone = this.querySelector('input[type="tel"]').value;
-            const message = this.querySelector('textarea').value;
-            
-            // In a real application, you would send this data to a server
-            // For this demo, we'll just show an alert
-            alert(`Thank you for your message, ${name}! We will get back to you soon.`);
-            
-            // Reset form
-            this.reset();
-        });
-
-        // Add scroll effect to navbar
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
-            } else {
-                nav.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.05)';
+                mobileMenu.classList.remove('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+                window.scrollTo({ top: target.offsetTop - 90, behavior: 'smooth' });
             }
         });
-    </script>
+    });
+
+    /* ================================================
+       SCROLL REVEAL
+    ================================================ */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ================================================
+       CONTACT FORM
+    ================================================ */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<i class="fas fa-check mr-2"></i> Message Sent!';
+        btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Request Cleaning Quote';
+            btn.style.background = '';
+            this.reset();
+        }, 3000);
+    });
+</script>
 </body>
 </html>
